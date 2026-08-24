@@ -6,18 +6,20 @@
     <title>World Clock</title>
     <style>
         :root {
-            --bg-primary: #ffffff;
-            --bg-secondary: #f8f9fa;
-            --bg-card: #ffffff;
-            --text-primary: #1a1a1a;
-            --text-secondary: #6c757d;
-            --text-tertiary: #adb5bd;
-            --border-color: #e9ecef;
-            --accent-color: #0066ff;
-            --accent-hover: #0052cc;
-            --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.05);
-            --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.08);
-            --shadow-lg: 0 8px 24px rgba(0, 0, 0, 0.12);
+            --bg-primary: #F6F8FC;
+            --bg-secondary: #EAF0F9;
+            --bg-card: #FFFFFF;
+            --text-primary: #17223B;
+            --text-secondary: #56637D;
+            --text-tertiary: #97A2B8;
+            --border-color: #DEE6F2;
+            --accent-color: #B8791A;
+            --accent-hover: #96620F;
+            --accent-rgb: 184, 121, 26;
+            --glow-color: rgba(184, 121, 26, 0.14);
+            --shadow-sm: 0 1px 3px rgba(23, 34, 59, 0.06);
+            --shadow-md: 0 4px 12px rgba(23, 34, 59, 0.09);
+            --shadow-lg: 0 8px 24px rgba(23, 34, 59, 0.14);
             
             --positive-color: #10b981;
             --negative-color: #ef4444;
@@ -38,29 +40,33 @@
         }
 
         [data-theme="dark"] {
-            --bg-primary: #0a0a0a;
-            --bg-secondary: #111111;
-            --bg-card: #1a1a1a;
-            --text-primary: #f5f5f5;
-            --text-secondary: #a0a0a0;
-            --text-tertiary: #707070;
-            --border-color: #2a2a2a;
-            --accent-color: #3b82f6;
-            --accent-hover: #2563eb;
-            --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.3);
-            --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.4);
-            --shadow-lg: 0 8px 24px rgba(0, 0, 0, 0.5);
+            --bg-primary: #0A0E1A;
+            --bg-secondary: #10162A;
+            --bg-card: #141B33;
+            --text-primary: #EEF2FC;
+            --text-secondary: #9FAAC7;
+            --text-tertiary: #6A7593;
+            --border-color: #232C4A;
+            --accent-color: #6E8EF5;
+            --accent-hover: #5672D6;
+            --accent-rgb: 110, 142, 245;
+            --glow-color: rgba(110, 142, 245, 0.16);
+            --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.35);
+            --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.45);
+            --shadow-lg: 0 8px 24px rgba(0, 0, 0, 0.55);
         }
 
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
+            transition: background-color 0.35s ease, color 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease;
         }
 
         body {
             font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', sans-serif;
             background-color: var(--bg-primary);
+            background-image: radial-gradient(circle at 15% -10%, var(--glow-color), transparent 45%);
             color: var(--text-primary);
             padding: 20px;
             min-height: 100vh;
@@ -88,35 +94,72 @@
             letter-spacing: -0.5px;
         }
 
-        .theme-toggle {
-            background: var(--bg-card);
-            border: 1px solid var(--border-color);
-            border-radius: 50px;
-            padding: 6px;
-            cursor: pointer;
-            display: flex;
+        .theme-switch {
+            display: inline-flex;
             align-items: center;
-            gap: 4px;
-            transition: all 0.3s ease;
-            box-shadow: var(--shadow-sm);
+            gap: 10px;
+            background: none;
+            border: none;
+            padding: 4px;
+            cursor: pointer;
+            font: inherit;
+            -webkit-tap-highlight-color: transparent;
         }
 
-        .theme-toggle:hover {
-            box-shadow: var(--shadow-md);
+        .theme-switch-icon {
+            width: 17px;
+            height: 17px;
+            flex-shrink: 0;
+            color: var(--text-tertiary);
+            transition: color 0.35s ease, transform 0.35s ease;
         }
 
-        .theme-option {
-            padding: 8px 16px;
-            border-radius: 50px;
-            font-size: 0.875rem;
-            font-weight: 500;
-            transition: all 0.3s ease;
-            color: var(--text-secondary);
+        html[data-theme="light"] .theme-switch .icon-sun {
+            color: var(--accent-color);
+            transform: scale(1.05);
         }
 
-        .theme-option.active {
+        html[data-theme="dark"] .theme-switch .icon-moon {
+            color: var(--accent-color);
+            transform: scale(1.05);
+        }
+
+        .theme-switch-track {
+            position: relative;
+            width: 46px;
+            height: 26px;
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: 999px;
+            box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.08);
+            transition: background-color 0.35s ease, border-color 0.35s ease;
+        }
+
+        .theme-switch-thumb {
+            position: absolute;
+            top: 2px;
+            left: 2px;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
             background: var(--accent-color);
-            color: white;
+            box-shadow: var(--shadow-sm);
+            transition: transform 0.35s cubic-bezier(0.65, 0, 0.35, 1), background-color 0.35s ease;
+            will-change: transform;
+        }
+
+        html[data-theme="dark"] .theme-switch-thumb {
+            transform: translateX(20px);
+        }
+
+        .theme-switch:hover .theme-switch-track {
+            border-color: var(--accent-color);
+        }
+
+        .theme-switch:focus-visible {
+            outline: 2px solid var(--accent-color);
+            outline-offset: 3px;
+            border-radius: 999px;
         }
 
         .controls {
@@ -143,7 +186,7 @@
 
         .search-box:focus {
             border-color: var(--accent-color);
-            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+            box-shadow: 0 0 0 3px rgba(var(--accent-rgb), 0.15);
         }
 
         .format-selector {
@@ -172,7 +215,7 @@
         .format-select:focus {
             outline: none;
             border-color: var(--accent-color);
-            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+            box-shadow: 0 0 0 3px rgba(var(--accent-rgb), 0.15);
         }
 
         .selector-arrow {
@@ -352,10 +395,25 @@
     <div class="container">
         <div class="header">
             <h1 class="title">World Clock</h1>
-            <div class="theme-toggle" id="themeToggle">
-                <div class="theme-option active" data-theme="light">Light</div>
-                <div class="theme-option" data-theme="dark">Dark</div>
-            </div>
+            <button class="theme-switch" id="themeToggle" type="button" role="switch" aria-checked="false" aria-label="Toggle dark mode">
+                <svg class="theme-switch-icon icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="12" cy="12" r="4"></circle>
+                    <line x1="12" y1="1.5" x2="12" y2="3.5"></line>
+                    <line x1="12" y1="20.5" x2="12" y2="22.5"></line>
+                    <line x1="4.4" y1="4.4" x2="5.8" y2="5.8"></line>
+                    <line x1="18.2" y1="18.2" x2="19.6" y2="19.6"></line>
+                    <line x1="1.5" y1="12" x2="3.5" y2="12"></line>
+                    <line x1="20.5" y1="12" x2="22.5" y2="12"></line>
+                    <line x1="4.4" y1="19.6" x2="5.8" y2="18.2"></line>
+                    <line x1="18.2" y1="5.8" x2="19.6" y2="4.4"></line>
+                </svg>
+                <span class="theme-switch-track">
+                    <span class="theme-switch-thumb"></span>
+                </span>
+                <svg class="theme-switch-icon icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M20.5 13.9a8 8 0 1 1-10.4-10.4 8 8 0 0 0 10.4 10.4z"></path>
+                </svg>
+            </button>
         </div>
         <div class="controls">
             <input type="text" class="search-box" placeholder="Search timezones..." id="searchInput">
@@ -391,10 +449,10 @@
             async initialize() {
                 this.setupEventListeners();
                 this.loadThemePreference();
+                this.loadFormatPreference();
                 await this.loadTimeZones();
                 this.createClocks();
                 this.startUpdates();
-                this.loadFormatPreference();
             }
 
             setupEventListeners() {
@@ -403,10 +461,8 @@
                 this.scrollTopButton.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
                 this.formatSelect.addEventListener('change', () => this.changeTimeFormat());
                 
-                this.themeToggle.addEventListener('click', (e) => {
-                    if (e.target.classList.contains('theme-option')) {
-                        this.changeTheme(e.target.dataset.theme);
-                    }
+                this.themeToggle.addEventListener('click', () => {
+                    this.changeTheme(this.currentTheme === 'dark' ? 'light' : 'dark');
                 });
             }
 
@@ -414,10 +470,7 @@
                 this.currentTheme = theme;
                 document.documentElement.setAttribute('data-theme', theme);
                 localStorage.setItem('theme', theme);
-                
-                document.querySelectorAll('.theme-option').forEach(option => {
-                    option.classList.toggle('active', option.dataset.theme === theme);
-                });
+                this.themeToggle.setAttribute('aria-checked', theme === 'dark');
             }
 
             loadThemePreference() {
@@ -450,6 +503,7 @@
                 }));
                 this.userOffset = this.getCurrentOffset(this.userTimeZone);
                 this.sortTimeZones();
+                this.filteredTimeZones = this.allTimeZones;
             }
 
             formatTimezoneName(tz) {
@@ -458,16 +512,9 @@
 
             getCurrentOffset(timeZone) {
                 const now = new Date();
-                const formatter = new Intl.DateTimeFormat('en-US', {
-                    timeZone,
-                    hour: 'numeric',
-                    minute: 'numeric',
-                    hour12: false
-                });
-                const parts = formatter.formatToParts(now);
-                const hour = parseInt(parts.find(p => p.type === 'hour').value);
-                const minute = parseInt(parts.find(p => p.type === 'minute').value);
-                return (hour * 60 + minute) - (now.getUTCHours() * 60 + now.getUTCMinutes());
+                const tzDate = new Date(now.toLocaleString('en-US', { timeZone }));
+                const utcDate = new Date(now.toLocaleString('en-US', { timeZone: 'UTC' }));
+                return Math.round((tzDate.getTime() - utcDate.getTime()) / 60000);
             }
 
             sortTimeZones() {
@@ -548,9 +595,9 @@
                         hour: '2-digit',
                         minute: '2-digit',
                         second: '2-digit',
-                        hour12: !this.is2
-                                            };
-                    
+                        hour12: !this.is24HourFormat
+                    };
+
                     const dateOptions = {
                         timeZone: tz.fullName,
                         weekday: 'long',
@@ -559,13 +606,7 @@
                         day: 'numeric'
                     };
 
-                    let timeString = now.toLocaleTimeString('en-US', options);
-                    if (this.is24HourFormat) {
-                        timeString = now.toLocaleTimeString('en-US', {
-                            ...options,
-                            hour12: false
-                        }).replace(/AM|PM/g, '');
-                    }
+                    const timeString = now.toLocaleTimeString('en-US', options);
 
                     clock.querySelector('.time').textContent = timeString;
                     clock.querySelector('.date').textContent = now.toLocaleDateString('en-US', dateOptions);
@@ -589,9 +630,7 @@
 
             createClocks() {
                 this.clockContainer.innerHTML = '';
-                this.filteredTimeZones = this.filteredTimeZones.length > 0 ? 
-                    this.filteredTimeZones : this.allTimeZones;
-                
+
                 this.filteredTimeZones.forEach(tz => {
                     this.clockContainer.appendChild(this.createClockElement(tz));
                 });
