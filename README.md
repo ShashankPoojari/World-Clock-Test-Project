@@ -1,88 +1,96 @@
-# 🌍 World Clock
+# World Clock
 
-A lightweight, single-file web app that displays live clocks for every time zone your browser supports — built entirely with native JavaScript, CSS, and the `Intl` API. No frameworks, no build step, no dependencies.
+[Live Demo](https://www.google.com/search?q=https%3A%2F%2Fshashankpoojari.github.io%2FWorld-Clock-Test-Project%2F)
+[License: CC0-1.0](https://www.google.com/search?q=LICENSE)
+[Dependencies](https://www.google.com/search?q=index.html)
+[Offline Ready](https://www.google.com/search?q=index.html)
+[GitHub Stars](https://www.google.com/search?q=https%3A%2F%2Fgithub.com%2Fshashankpoojari%2FWorld-Clock-Test-Project%2Fstargazers)
+[Last Commit](https://www.google.com/search?q=https%3A%2F%2Fgithub.com%2Fshashankpoojari%2FWorld-Clock-Test-Project%2Fcommits)
+[Repo Size](https://www.google.com/search?q=https%3A%2F%2Fgithub.com%2Fshashankpoojari%2FWorld-Clock-Test-Project)
 
-**[Live Demo →](https://shashankpoojari.github.io/World-Clock-Test-Project/)**
+A self-contained, single-file web app that displays live clocks for every IANA time zone supported by the browser, built with native HTML, CSS, and JavaScript (`Intl.DateTimeFormat`). No frameworks, no build step, no external requests — works completely offline.
 
-> This started as a test project to explore browser-native time zone handling. It's intentionally a single HTML file — open it, read it, and it's all there.
+[**Live Demo →**](https://www.google.com/search?q=https%3A%2F%2Fshashankpoojari.github.io%2FWorld-Clock-Test-Project%2F)
 
-<!-- 📸 Add a screenshot or GIF of the app here -->
-<!-- ![World Clock screenshot](screenshot.png) -->
+## What's Inside
 
----
+Everything lives in one file (`index.html`), pairing a pinned local-time hero banner with a searchable, filterable grid of 400+ world clocks and an interactive meeting-time converter.
 
-## Table of Contents
+| Capability | Details | 
+| ----- | ----- | 
+| **Live Analog Brand Icon** | Header SVG clock with independent hour, minute, and second hands synced to your local time zone and Time Converter previews | 
+| **Local Timezone Hero** | Auto-detects your IANA time zone, displaying live tabular-nums time, full date, UTC offset, short abbreviation, time-of-day badge, and one-click copy | 
+| **Time Converter** | ±12-hour scrubber in 15-minute steps to preview any moment across all zones with `Tomorrow` / `Yesterday` day-shift badges and one-click **Back to Live** | 
+| **Multi-Token Search** | Filter by city, region, IANA identifier, short abbreviation (`PST`, `IST`, `CET`, `JST`), or padded/unpadded UTC offset (`+05:30`, `+5:30`, `-8`) | 
+| **Pinning, Regions & Sorting** | Star cities to keep them at the top, filter by region (`All`, `Pinned`, `Americas`, `Europe`, `Asia`, `Africa`, `Pacific`, `Australia`, `Other`), and sort by proximity, UTC offset, or city name | 
+| **12h / 24h Format** | Segmented toggle using `hourCycle: 'h23'` (midnight renders as `00:00:00`, not `24:00:00`) and `h12`, saved in `localStorage` | 
+| **Light & Dark Theme** | Circular radial reveal powered by the View Transitions API (`document.startViewTransition`) with a smooth CSS cross-fade fallback, OS `prefers-color-scheme` sync, and zero flash of wrong theme on load | 
+| **24-Hour Day Progress** | Each card includes a subtle 24-hour progress bar and an accessible time-of-day badge (`Midnight`, `Late Night`, `Dawn`, `Morning`, `Midday`, `Afternoon`, `Evening`, `Night`) | 
+| **Accessibility** | WCAG 2.1 AA contrast across both themes, keyboard shortcuts, `role="switch"` and `aria-pressed` states, and full `prefers-reduced-motion` support | 
 
-- [Features](#features)
-- [Usage](#usage)
-- [How It Works](#how-it-works)
-- [Project Structure](#project-structure)
-- [Customization](#customization)
-- [License](#license)
+## Quick Start
 
----
+Open `index.html` directly in any modern browser — no server or installation required.
 
-## Features
+```
+git clone https://github.com/shashankpoojari/World-Clock-Test-Project.git
+cd World-Clock-Test-Project
+# Open index.html in your browser
 
-| Feature | Description |
-|---|---|
-| 🕐 **Live Updates** | Every clock ticks in real time, refreshing once per second |
-| 📍 **Local Time Zone Detection** | Automatically detects and highlights your own time zone |
-| 🔍 **Search** | Filter time zones instantly by city or region name |
-| ⏱️ **12h / 24h Format** | Switch time formats, with your choice remembered across visits |
-| 🌗 **Light / Dark Theme** | A sliding switch with sun/moon icons (SVG, not emoji) toggles theme instantly, with every color transitioning smoothly — no jarring snaps. Auto-detects your system preference on first visit |
-| 🎨 **Time-of-Day Labels** | Each clock is tagged and color-coded by time of day — Midnight, Dawn, Morning, Afternoon, Evening, Night, and more |
-| ↕️ **Sorted by Proximity** | Time zones are sorted by how close their offset is to yours, so nearby zones surface first |
-| 📱 **Responsive Layout** | Adapts cleanly from desktop grid to single-column mobile view |
-| ♿ **Accessible Controls** | The theme switch is a proper `role="switch"` with `aria-checked`, keyboard-focusable, and respects `prefers-reduced-motion` |
+```
 
----
+## Controls & Keyboard Shortcuts
 
-## Usage
+| Input | Action | 
+| ----- | ----- | 
+| `/` | Focus the search bar from anywhere on the page | 
+| `Esc` | Clear the active search query while focused | 
+| **Time Converter** | Toggle the ±12h preview scrubber; click **Back to Live** to resume real-time ticking | 
+| **Star button** | Pin or unpin a city (persisted in `localStorage`) | 
+| **Copy button** | Copy formatted city, IANA ID, UTC offset, time, and date to clipboard | 
+| **Sun / Moon switch** | Toggle Light or Dark mode with a radial reveal from the switch | 
 
-- **Search** — start typing in the search box to filter by city or region name.
-- **Time format** — use the dropdown to switch between 12-hour and 24-hour display.
-- **Theme** — click the sun/moon switch in the top-right corner to toggle Light/Dark; the whole page fades between themes smoothly.
-- **Scroll to top** — a floating button appears once you've scrolled down; click it to jump back up.
+## Architecture & Engineering Notes
 
-Every card shows the current time, date, a time-of-day label, and the time difference relative to your local time zone.
+* **Zero-FOUT Theme Boot:** A small inline script in `<head>` resolves the saved or system theme and sets `data-theme` before first paint, then re-enables transitions after the initial frame.
 
----
+* **DST-Safe Offset Math:** Offsets are computed from `Intl.DateTimeFormat.prototype.formatToParts()` and `Date.UTC()` rather than re-parsing locale strings, avoiding local DST gap errors and handling fractional offsets such as `+05:30`, `+05:45`, and `+13:45`.
 
-## How It Works
+* **Viewport-Scoped Updates:** `Intl.DateTimeFormat` instances are cached per time zone, and an `IntersectionObserver` limits per-second DOM updates to visible cards. A drift-corrected second-aligned timer pauses automatically when `document.hidden` is true.
 
-Everything lives in one `index.html` file:
+* **Graceful Fallbacks:** Storage calls are wrapped in `try/catch` for restricted or sandboxed contexts, clipboard copy falls back to `document.execCommand('copy')`, and browsers without `Intl.supportedValuesOf('timeZone')` fall back to a curated list of 26 major zones.
 
-- **Time zones** are pulled from the browser via `Intl.supportedValuesOf('timeZone')` — no external API or hardcoded list.
-- **Offsets** are calculated by comparing a date rendered in the target zone against the same instant rendered in UTC, so results stay accurate even across midnight/date-line boundaries.
-- **Preferences** (theme, time format) persist across sessions using `localStorage`, and are loaded *before* the first render so there's no flash of the wrong format or theme on load.
-- **Theme switching** is driven by a single `data-theme` attribute on `<html>`; a universal CSS transition rule ensures every themed element — text, backgrounds, borders, shadows — animates in sync rather than some elements snapping instantly.
-- **Rendering** is handled by a single `WorldClock` class that builds the clock grid once, then updates just the text content of each card every second — no framework, no virtual DOM.
+## Customization
 
----
+### Runtime Defaults
+
+Edit `window.WORLD_CLOCK_CONFIG` near the top of the main `<script>` block in `index.html`:
+
+```
+window.WORLD_CLOCK_CONFIG = {
+    defaultFormat: '12h',          // '12h' or '24h'
+    defaultSort: 'proximity',      // 'proximity' | 'offset-asc' | 'offset-desc' | 'alpha'
+    scrollTopThresholdPx: 420,     // Scroll distance before showing the back-to-top button
+    observerRootMargin: '260px 0px',
+    fallbackTimeZones: [ /* ... */ ]
+};
+
+```
+
+### Theme Tokens
+
+All colors, contrast-checked badge palettes, shadows, and transition timings are defined as CSS custom properties under `:root` (Light) and `[data-theme="dark"]` (Dark) in the `<style>` block of `index.html`.
 
 ## Project Structure
 
 ```
-index.html   → HTML structure, embedded CSS (in <style>), and JavaScript (in <script>)
+World-Clock-Test-Project/
+├── index.html   # Complete app (HTML structure, CSS theme/layout, JS engine)
+├── README.md    # Documentation
+└── LICENSE      # CC0-1.0 public domain dedication
+
 ```
 
-- **CSS** uses custom properties (`:root` variables) for theming, so colors and spacing can be changed in one place.
-- **JavaScript** is a single `WorldClock` class responsible for loading time zones, rendering clock cards, filtering by search, and handling the per-second update loop.
+## Author & License
 
----
-
-## Customization
-
-- **Colors & theme** — edit the CSS variables under `:root` and `[data-theme="dark"]` in the `<style>` block.
-- **Time zone list / sort order** — modify `loadTimeZones()` and `sortTimeZones()` in the script to change which zones appear or how they're ordered.
-- **Time format persistence** — handled in `changeTimeFormat()` / `loadFormatPreference()`; remove the `localStorage` calls there if you don't want the preference remembered.
-- **Theme switch icons** — the sun and moon are inline SVGs in the `.theme-switch` markup; swap the `<svg>` contents to change the icon set without touching any JavaScript.
-- **Transition speed** — the theme fade duration (`0.35s`) is set on the universal `*` selector in the `<style>` block; adjust it in one place to speed up or slow down every themed transition at once.
-
----
-
-## License
-
-Released under the **CC0-1.0** license — public domain. Use, modify, and distribute freely.
-See [LICENSE](LICENSE) for full details.
+Built by [**Shashank Poojari**](https://www.google.com/search?q=https%3A%2F%2Fgithub.com%2Fshashankpoojari) and released under the **CC0-1.0** license (Public Domain). See `LICENSE` for full terms.
