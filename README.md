@@ -1,12 +1,16 @@
 # World Clock
 
-[Live Demo](https://www.google.com/search?q=https%3A%2F%2Fshashankpoojari.github.io%2FWorld-Clock-Test-Project%2F)
-[License: CC0-1.0](https://www.google.com/search?q=LICENSE)
-[Dependencies](https://www.google.com/search?q=index.html)
-[Offline Ready](https://www.google.com/search?q=index.html)
-[GitHub Stars](https://www.google.com/search?q=https%3A%2F%2Fgithub.com%2Fshashankpoojari%2FWorld-Clock-Test-Project%2Fstargazers)
-[Last Commit](https://www.google.com/search?q=https%3A%2F%2Fgithub.com%2Fshashankpoojari%2FWorld-Clock-Test-Project%2Fcommits)
-[Repo Size](https://www.google.com/search?q=https%3A%2F%2Fgithub.com%2Fshashankpoojari%2FWorld-Clock-Test-Project)
+[[https://img.shields.io/badge/Live%20Demo-GitHub%20Pages-0F8A5F?style=flat-square&logo=githubpages&logoColor=white]](https://shashankpoojari.github.io/World-Clock-Test-Project/)
+[[https://img.shields.io/badge/License-CC0%201.0-9E630D?style=flat-square]](LICENSE)
+[[https://img.shields.io/badge/Dependencies-0-10B981?style=flat-square]](index.html)
+[[https://img.shields.io/badge/Offline-100%25%20Ready-6E8EF5?style=flat-square]](index.html)
+[[https://img.shields.io/github/stars/shashankpoojari/World-Clock-Test-Project?style=flat-square&color=B47415]](https://github.com/shashankpoojari/World-Clock-Test-Project/stargazers)
+[[https://img.shields.io/github/last-commit/shashankpoojari/World-Clock-Test-Project?style=flat-square&color=4D5B76]](https://github.com/shashankpoojari/World-Clock-Test-Project/commits)
+[[https://img.shields.io/github/repo-size/shashankpoojari/World-Clock-Test-Project?style=flat-square&color=5E6C87]](https://github.com/shashankpoojari/World-Clock-Test-Project)
+
+[https://img.shields.io/badge/HTML5-E34F26?style=flat-square&logo=html5&logoColor=white]
+[https://img.shields.io/badge/CSS3-1572B6?style=flat-square&logo=css3&logoColor=white]
+[https://img.shields.io/badge/JavaScript-F7DF1E?style=flat-square&logo=javascript&logoColor=black]
 
 A self-contained, single-file web app that displays live clocks for every IANA time zone supported by the browser, built with native HTML, CSS, and JavaScript (`Intl.DateTimeFormat`). No frameworks, no build step, no external requests — works completely offline.
 
